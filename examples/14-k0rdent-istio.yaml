@@ -1,0 +1,51 @@
+# k0rdent: install Istio on child clusters with the label group=demo.
+# Values are the ones the k0rdent catalog uses to test k0rdent-istio 0.6.2 on a child cluster.
+apiVersion: k0rdent.mirantis.com/v1beta1
+kind: MultiClusterService
+metadata:
+  name: k0rdent-istio
+spec:
+  clusterSelector:
+    matchLabels:
+      group: demo
+  serviceSpec:
+    services:
+      - template: cert-manager-1-18-2
+        name: cert-manager
+        namespace: kcm-system
+        values: |
+          cert-manager:
+            crds:
+              enabled: true
+      - template: k0rdent-istio-0-6-2
+        name: k0rdent-istio
+        namespace: istio-system
+        dependsOn:
+          - name: cert-manager
+            namespace: kcm-system
+        values: |
+          k0rdent-istio:
+            operator:
+              enabled: false
+            rootCA:
+              enabled: false
+            isManagement: false
+            intermediateCAs:
+              management:
+                certificate: false
+                issuer: false
+            global:
+              multiCluster:
+                clusterName: test
+              network: test-network
+            cert-manager-service-template:
+              enabled: false
+            cert-manager-istio-csr:
+              app:
+                tls:
+                  rootCAFile: ""
+                certmanager:
+                  issuer:
+                    name: k0rdent-istio-istio-system-test-ca
+                server:
+                  clusterID: test

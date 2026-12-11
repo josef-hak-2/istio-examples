@@ -1,0 +1,28 @@
+apiVersion: security.istio.io/v1
+kind: RequestAuthentication
+metadata:
+  name: api-jwt
+  namespace: demo
+spec:
+  selector:
+    matchLabels:
+      app: api
+  jwtRules:
+    - issuer: "https://issuer.example.com"
+      jwksUri: "https://issuer.example.com/.well-known/jwks.json"
+---
+# RequestAuthentication only rejects bad tokens. This policy also rejects requests with no token.
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: api-require-jwt
+  namespace: demo
+spec:
+  selector:
+    matchLabels:
+      app: api
+  action: ALLOW
+  rules:
+    - from:
+        - source:
+            requestPrincipals: ["https://issuer.example.com/*"]

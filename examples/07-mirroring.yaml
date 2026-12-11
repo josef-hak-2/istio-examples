@@ -1,0 +1,19 @@
+# Needs a "reviews" DestinationRule with subsets v1 and v2.
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: reviews
+  namespace: demo
+spec:
+  hosts:
+    - reviews
+  http:
+    - route:
+        - destination:
+            host: reviews
+            subset: v1
+      mirror:
+        host: reviews
+        subset: v2
+      mirrorPercentage:
+        value: 100

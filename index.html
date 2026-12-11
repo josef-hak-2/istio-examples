@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Istio examples</title>
+<meta name="description" content="Short Istio configuration examples you can copy: routing, resilience, security, egress, Gateway API, k0rdent.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Istio examples</h1>
+  <p>Short configurations you can copy. Each one does one thing. Checked with <code>istioctl validate</code> 1.32.</p>
+  <input id="filter" type="search" placeholder="Filter, for example: canary, mTLS, JWT" aria-label="Filter examples">
+  <nav id="groups" aria-label="Groups"></nav>
+</header>
+<main id="list"></main>
+<footer>
+  <p>Names such as <code>demo</code>, <code>reviews</code> and <code>example.com</code> are placeholders. Change them before you apply a file.</p>
+  <p>YAML files: <a href="https://github.com/josef-hak-2/istio-examples/tree/main/examples">examples/</a></p>
+</footer>
+<script src="examples.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
